@@ -1,7 +1,7 @@
 version: 2
-# Sentinel-DNS is in maintenance mode: routine version updates are switched off
-# (open-pull-requests-limit: 0). Dependabot security updates are not affected by
-# this limit and still open pull requests for vulnerable dependencies.
+# Sentinel-DNS is no longer maintained and the repository is archived, so Dependabot
+# does not run. Routine version updates were switched off (open-pull-requests-limit: 0)
+# before archiving.
 updates:
   - package-ecosystem: "npm"
     directory: "/"
