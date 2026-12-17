@@ -8,7 +8,6 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'html', 'lcov'],
       reportsDirectory: 'coverage/unit',
-      all: true,
       include: ['src/**/*.ts'],
       exclude: ['**/*.d.ts', 'dist/**', 'test/**']
     }

@@ -168,7 +168,7 @@ export async function registerGeoIpRoutes(app: FastifyInstance, config: AppConfi
         const buf = Buffer.from(await resp.arrayBuffer());
         await fs.promises.writeFile(archivePath, buf);
 
-        await tar.x({ file: archivePath, cwd: extractDir, gzip: true, strict: true });
+        await tar.x({ file: archivePath, cwd: extractDir, strict: true });
 
         const files: string[] = [];
         await walkFiles(extractDir, files);
