@@ -23,6 +23,9 @@
   <a href="https://github.com/robotnikz/sentinel-dns/pkgs/container/sentinel-dns">
     <img alt="GitHub Release" src="https://img.shields.io/github/v/release/robotnikz/sentinel-dns?logo=docker&label=ghcr.io&style=flat-square" />
   </a>
+  <a href="#user-content-project-status-maintenance-mode">
+    <img alt="Status: maintenance mode" src="https://img.shields.io/badge/status-maintenance%20mode-lightgrey?style=flat-square" />
+  </a>
   <a href="LICENSE">
     <img alt="License" src="https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square" />
   </a>
@@ -40,6 +43,17 @@
 </div>
 
 ---
+
+## Project status: maintenance mode
+
+> [!IMPORTANT]
+> Sentinel-DNS is feature-complete and **no longer under active development**. **v0.10.6** is the last planned release: all dependencies are up to date and it ships without known vulnerabilities.
+>
+> - **No new features.** Feature requests will be closed.
+> - **Security issues** are still welcome as a [private report](https://github.com/robotnikz/sentinel-dns/security/advisories/new). Critical security issues and critical bugs are fixed on a best-effort basis.
+> - **Existing installations keep working.** The images on ghcr.io stay available; pin `ghcr.io/robotnikz/sentinel-dns:0.10.6` if you want a fixed version.
+>
+> If you need an actively developed DNS blocker, have a look at [AdGuard Home](https://github.com/AdguardTeam/AdGuardHome) or [Pi-hole](https://github.com/pi-hole/pi-hole).
 
 ## ⚡ What is Sentinel-DNS?
 

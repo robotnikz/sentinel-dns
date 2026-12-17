@@ -1,3 +1,7 @@
+# Changelog
+
+Release notes for the versions after 0.9.3 are published on [GitHub Releases](https://github.com/robotnikz/sentinel-dns/releases).
+
 ## [0.9.3](https://github.com/robotnikz/sentinel-dns/compare/v0.9.2...v0.9.3) (2026-01-29)
 
 ### fix
