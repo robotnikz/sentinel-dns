@@ -1,4 +1,7 @@
 version: 2
+# Sentinel-DNS is in maintenance mode: routine version updates are switched off
+# (open-pull-requests-limit: 0). Dependabot security updates are not affected by
+# this limit and still open pull requests for vulnerable dependencies.
 updates:
   - package-ecosystem: "npm"
     directory: "/"
@@ -7,7 +10,7 @@ updates:
       day-of-month: "1"
       time: "06:00"
       timezone: "Europe/Berlin"
-    open-pull-requests-limit: 2
+    open-pull-requests-limit: 0
     # Stability-first: avoid big-bang toolchain upgrades on the default branch.
     ignore:
       - dependency-name: "tailwindcss"
@@ -37,7 +40,7 @@ updates:
       day-of-month: "1"
       time: "06:00"
       timezone: "Europe/Berlin"
-    open-pull-requests-limit: 2
+    open-pull-requests-limit: 0
     # Stability-first: block major runtime/tooling jumps; prefer small, reviewed steps.
     ignore:
       - dependency-name: "fastify"
@@ -63,7 +66,7 @@ updates:
       day-of-month: "1"
       time: "06:00"
       timezone: "Europe/Berlin"
-    open-pull-requests-limit: 2
+    open-pull-requests-limit: 0
     groups:
       github-actions:
         patterns:
@@ -76,7 +79,7 @@ updates:
       day-of-month: "1"
       time: "06:00"
       timezone: "Europe/Berlin"
-    open-pull-requests-limit: 1
+    open-pull-requests-limit: 0
     # Prefer LTS runtime changes to be handled manually with full smoke/e2e testing.
     ignore:
       - dependency-name: "node"
