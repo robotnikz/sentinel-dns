@@ -45,23 +45,16 @@ RUN set -eux; \
 
 WORKDIR /app
 
-# Copy package manifests first for better caching
-COPY package.json ./
-COPY server/package.json ./server/
+# Copy package manifests and lockfiles first for better caching
+COPY package.json package-lock.json ./
+COPY server/package.json server/package-lock.json ./server/
 
-# Install deps
-# Note: we intentionally avoid copying host-generated package-lock.json here.
-# Cross-platform lockfiles can break optional native deps (e.g. Rollup) in Linux builds.
-RUN npm install --include=optional --no-audit --no-fund \
-  && set -eux; \
-    arch="$(dpkg --print-architecture)"; \
-    case "$arch" in \
-      amd64) rollup_pkg='@rollup/rollup-linux-x64-gnu' ;; \
-      arm64) rollup_pkg='@rollup/rollup-linux-arm64-gnu' ;; \
-      *) echo "Unsupported architecture for Rollup: $arch"; exit 1 ;; \
-    esac; \
-    npm install --no-save "$rollup_pkg" \
-  && npm --prefix server install --include=optional --no-audit --no-fund
+# Install exactly what the lockfiles pin, so the image contains the versions that CI tested
+# and that the security scans check. The lockfiles list the native optional packages of every
+# platform (e.g. @rollup/rollup-linux-arm64-gnu); npm ci picks the ones for the build platform.
+# A lockfile-less `npm install` also broke on npm 10 once vitest 5 was published.
+RUN npm ci --include=optional --no-audit --no-fund \
+  && npm --prefix server ci --include=optional --no-audit --no-fund
 
 # Copy sources
 COPY . .
