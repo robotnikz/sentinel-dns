@@ -1,6 +1,8 @@
 FROM debian:bookworm-slim
 
+# `apt-get upgrade` pulls the Debian security updates that are newer than the base image.
 RUN apt-get update \
+  && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y \
   && apt-get install -y --no-install-recommends \
     keepalived \
     curl \
