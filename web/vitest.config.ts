@@ -15,7 +15,6 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'html', 'lcov'],
       reportsDirectory: path.resolve(__dirname, '../coverage/frontend'),
-      all: true,
       include: [
         'src/components/**/*.{ts,tsx}',
         'src/contexts/**/*.{ts,tsx}',
