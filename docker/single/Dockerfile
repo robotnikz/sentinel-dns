@@ -15,8 +15,10 @@ ENV FRONTEND_ORIGIN=http://localhost:8080
 
 
 
-# Install unbound + postgres + supervisor + tailscale deps
+# Install unbound + postgres + supervisor + tailscale deps.
+# `apt-get upgrade` pulls the Debian security updates that are newer than the base image.
 RUN apt-get update \
+  && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y \
   && apt-get install -y --no-install-recommends \
     unbound \
     dns-root-data \
@@ -59,9 +61,15 @@ RUN npm ci --include=optional --no-audit --no-fund \
 # Copy sources
 COPY . .
 
-# Build UI + server
+# Build UI + server, then drop what only the build needs: the runtime is
+# `node /app/server/dist/index.js` (see supervisord.conf), which needs neither the
+# dev dependencies (Vite, esbuild, Vitest, TypeScript) nor npm itself.
 RUN npm run build \
-  && npm --prefix server run build
+  && npm --prefix server run build \
+  && npm prune --omit=dev --no-audit --no-fund \
+  && npm --prefix server prune --omit=dev --no-audit --no-fund \
+  && npm cache clean --force \
+  && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 
 # Unbound config
 COPY docker/single/unbound.conf /etc/unbound/unbound.conf
