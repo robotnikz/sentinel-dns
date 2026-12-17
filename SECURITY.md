@@ -13,7 +13,7 @@ This project is intended for **self-hosting**.
 
 ## Supported versions
 
-We generally support the latest release on `main` and the current published container image.
+Sentinel-DNS is in maintenance mode. Only the latest release (currently **0.10.x**) and its container image receive security fixes, on a best-effort basis. Older versions are not patched.
 
 ## Reporting a vulnerability
 
@@ -36,4 +36,4 @@ Include:
 
 ## Disclosure
 
-We aim to acknowledge reports quickly and provide a fix or mitigation as soon as feasible.
+Reports are read and acknowledged. Because the project is in maintenance mode, fixes are best-effort and focus on critical issues.

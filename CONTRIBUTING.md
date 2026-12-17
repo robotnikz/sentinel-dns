@@ -2,9 +2,11 @@
 
 Thanks for taking the time to contribute to Sentinel-DNS.
 
+> **Maintenance mode:** Sentinel-DNS is no longer under active development. Pull requests that fix critical bugs or security issues may still be reviewed (best-effort); new features will not be accepted.
+
 ## Quick guidelines
 
-- Please use GitHub Issues for bugs and feature requests.
+- Please use GitHub Issues for bugs (feature requests will be closed).
 - Keep pull requests focused (one problem per PR).
 - Prefer small, reviewable changes over large rewrites.
 
